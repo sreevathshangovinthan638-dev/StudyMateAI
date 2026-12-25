@@ -1,5 +1,7 @@
 # StudyMateAI
 
+[Live demo](https://sv638-study.vercel.app) · [GitHub](https://github.com/sreevathshangovinthan638-dev/StudyMateAI) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start. [Verification](PROJECT_STATUS.md)
+
 Study from indexed documents, plan sessions and practice interview skills.
 
 ![Verified local screen](app/preview.png)

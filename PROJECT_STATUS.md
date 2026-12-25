@@ -1,6 +1,8 @@
-# StudyMateAI · local validation
+# StudyMateAI · verification
 
-**In progress.** [GitHub](https://github.com/sreevathshangovinthan638-dev/StudyMateAI) · Local execution only · Hosted deployment pending.
+[Live demo](https://sv638-study.vercel.app) · [GitHub](https://github.com/sreevathshangovinthan638-dev/StudyMateAI) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start.
+
+Offline coding response, document upload, Notes, Quiz and task completion. JWT login, anonymous rejection and CORS passed. [Hosting guide](DEPLOYMENT.md)
 
 Recovered Conversation and Message from the local StudyMateAI assistant. Existing databases and credentials were not imported.
 
@@ -22,6 +24,3 @@ Developed a study assistant with per-user sparse-vector retrieval, optional chat
 
 Open Practice with offline feedback for coding and aptitude answer checks or keyword and length guidance on interviews, placement, English and discussion. This is formative feedback. Tests cover all six modes, timetable completion, preferences, erasure and document quizzes.
 
-## Deployment preparation
-
-[Hosting guide](DEPLOYMENT.md) · Local 390 px browser workflow passed. Cloud verification is tracked separately.
