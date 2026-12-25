@@ -54,3 +54,7 @@ Offline mode requires no key. To use an OpenAI-compatible service, set LLM_URL t
 Documents are limited to 4 MB and 80 pages. Text is truncated at 80,000 characters and split into overlapping passages. Each passage has a normalized 16,384-dimensional sparse hashing vector. Similarity uses a dot product. This small-library design scans user-owned vectors in memory. The screen displays the most recent 60 messages.
 
 See [project status](PROJECT_STATUS.md) for verification boundaries and remaining work.
+
+## Follow-up verification
+
+Open Practice with offline feedback for coding and aptitude answer checks or keyword and length guidance on interviews, placement, English and discussion. This is formative feedback. Tests cover all six modes, timetable completion, preferences, erasure and document quizzes.

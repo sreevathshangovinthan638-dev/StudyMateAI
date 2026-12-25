@@ -162,6 +162,19 @@ function Panel({ x, send, msg }) {
     r.onresult = (e) => ask(e.results[0][0].transcript);
     r.start();
   }
+  const [mode, choose] = state("Coding");
+  const prompts = {
+    Coding: "What is the time complexity of binary search on a sorted array?",
+    Aptitude:
+      "A price rises 20% and falls 20%. What is the net percentage change?",
+    Interview:
+      "Describe a challenging project using situation, task, action and result.",
+    Placement:
+      "Pitch a project, naming the problem, your contribution and measurable impact.",
+    English: "Introduce yourself in 40–80 words with one concrete example.",
+    Discussion:
+      "Make a case for AI tutors, acknowledge a counterargument and conclude.",
+  };
   const next = x.tasks.find((t) => !t.done);
   return (
     <main>
@@ -205,6 +218,27 @@ function Panel({ x, send, msg }) {
           onChange={(e) => ask(e.target.value)}
         />
       </Form>
+      <details>
+        <summary>Practice with offline feedback</summary>
+        <article>
+          <select value={mode} onChange={(e) => choose(e.target.value)}>
+            {Object.keys(prompts).map((k) => (
+              <option key={k}>{k}</option>
+            ))}
+          </select>
+          <p>{prompts[mode]}</p>
+          <Form
+            key={mode}
+            label="Check answer"
+            submit={(d) => send("practice", { mode, ...d })}
+          >
+            <textarea required name="response" placeholder="Your response" />
+          </Form>
+          <p>
+            Feedback appears in history. Open responses use a simple checklist.
+          </p>
+        </article>
+      </details>
       <button className="quiet" onClick={voice}>
         Dictate
       </button>

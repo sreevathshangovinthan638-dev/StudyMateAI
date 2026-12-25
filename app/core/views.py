@@ -109,6 +109,19 @@ def workspace(u, r, d, a):
         reply = answer(u, c, p, d)
         c.messages.create(role="user", content=d["mode"] + " · " + d["question"][:2000])
         c.messages.create(role="assistant", content=reply)
+    elif a == "practice":
+        from .practice import assess
+
+        mode = d["mode"]
+        require(
+            mode
+            in ("Coding", "Interview", "Discussion", "English", "Aptitude", "Placement")
+        )
+        c = chats.get_or_create(user=u, title="Practice · " + mode)[0]
+        text = d["response"].strip()[:4000]
+        require(text)
+        c.messages.create(role="user", content=text)
+        c.messages.create(role="assistant", content=assess(mode, text))
     elif a == "task":
         tasks.create(
             user=u,
