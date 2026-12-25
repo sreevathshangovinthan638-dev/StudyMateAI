@@ -35,12 +35,16 @@ def answer(u, c, p, d):
         else []
     )
     if os.getenv("LLM_URL"):
+        from django.core.cache import cache
+        bucket=f"tutor-{u.pk}"
+        cache.add(bucket,0,3600)
+        require(cache.incr(bucket)<=10,"Hourly tutor limit reached")
         try:
             r = requests.post(
                 os.environ["LLM_URL"],
                 headers={"Authorization": "Bearer " + os.getenv("LLM_KEY", "local")},
                 json=dict(
-                    model=os.environ["LLM_MODEL"],
+                    model=os.environ["LLM_MODEL"],max_tokens=500,
                     messages=[
                         dict(
                             role="system",

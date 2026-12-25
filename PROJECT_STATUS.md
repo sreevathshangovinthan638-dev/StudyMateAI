@@ -21,3 +21,7 @@ Developed a study assistant with per-user sparse-vector retrieval, optional chat
 ## Follow-up verification
 
 Open Practice with offline feedback for coding and aptitude answer checks or keyword and length guidance on interviews, placement, English and discussion. This is formative feedback. Tests cover all six modes, timetable completion, preferences, erasure and document quizzes.
+
+## Deployment preparation
+
+[Hosting guide](DEPLOYMENT.md) · Local 390 px browser workflow passed. Cloud verification is tracked separately.

@@ -6,7 +6,7 @@ import { createRoot } from "react-dom/client";
 import axios from "axios";
 import { QRCodeSVG } from "qrcode.react";
 import "./theme.css";
-const api = axios.create({ baseURL: "/api" });
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || "/api" });
 const auth = () => ({ Authorization: "Bearer " + sessionStorage.token });
 function Form({ submit, children, label }) {
   return (
@@ -101,6 +101,12 @@ function App() {
   }
   return (
     <>
+      {import.meta.env.VITE_API_URL && (
+        <aside>
+          Public demonstration · Use fictional data only. Never enter personal
+          information.
+        </aside>
+      )}
       <header>
         <strong>{title}</strong>
         {x && <button onClick={logout}>{x.user} · Sign out</button>}
