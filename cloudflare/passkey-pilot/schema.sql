@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS pilot_identity_v1 (
+ account INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE,
+ handle TEXT NOT NULL UNIQUE, epoch INTEGER NOT NULL DEFAULT 0,
+ primary_key TEXT, backup_key TEXT
+);
+CREATE TABLE IF NOT EXISTS pilot_challenge_v1 (
+ id TEXT PRIMARY KEY, account INTEGER NOT NULL,
+ epoch INTEGER NOT NULL, action TEXT NOT NULL,
+ challenge TEXT NOT NULL UNIQUE, expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS pilot_session_v1 (
+ digest TEXT PRIMARY KEY, account INTEGER NOT NULL,
+ epoch INTEGER NOT NULL, expires INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS pilot_grant_v1 (
+ digest TEXT PRIMARY KEY, account INTEGER NOT NULL,
+ username TEXT NOT NULL, expires INTEGER NOT NULL
+);

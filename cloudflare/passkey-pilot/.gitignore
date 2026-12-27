@@ -1,0 +1,6 @@
+dist.mjs
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+*.owned

@@ -1,0 +1,13 @@
+{
+  "name": "passpilot",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild worker.mjs --bundle --format=esm --platform=browser --external:node:* --minify --outfile=dist.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@simplewebauthn/server": "14.2.1",
+    "esbuild": "0.28.2"
+  },
+  "private": true
+}

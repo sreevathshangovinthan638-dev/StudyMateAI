@@ -104,6 +104,10 @@ Open Practice with offline feedback for coding and aptitude answer checks or key
 3. Follow [deployment settings](DEPLOYMENT.md). Replace original account names and service addresses in a fork. Keep secrets outside Git and use fictional inputs only.
 4. Open [the demo](https://sreevathshangovinthan638-dev.github.io/StudyMateAI/) and repeat the walkthrough. If a release fails, redeploy the last passing revision and compatible configuration. Back up data before migrations. Code rollback alone cannot undo database changes.
 
+## Passkey pilot
+
+The [private Worker implementation](cloudflare/passkey-pilot/README.md) was tested separately on 27 December 2026 using virtual authenticators and a fictional account. The D1 snapshot was refreshed to 100 application and Django rows. It does not continuously synchronize. The public UI still uses Django authentication. Keep Render active until feature and recovery parity are established.
+
 ## Storage and migration
 
 Cloudflare D1 `sv638-study` contains a 25 December 2026 snapshot of 91 rows from Render PostgreSQL excluding active sessions. It does not receive live writes. Recreate locally without production data or cloud credentials.
