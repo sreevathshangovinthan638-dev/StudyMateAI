@@ -120,3 +120,73 @@ svg {
   background: white;
   padding: 6px;
 }
+
+body{background:var(--bg);color:var(--ink);max-width:1330px;padding:0 5% 50px;font:16px/1.5 system-ui}
+header{border-color:var(--line);padding:18px 0}
+header strong{font:var(--brand);display:flex;align-items:center;gap:12px}
+header strong:before{content:'';width:40px;height:40px;background:url(./mark.svg) center/contain no-repeat}
+header>span{font-size:13px;color:var(--muted)}
+.access{margin:clamp(26px,6vh,75px) auto 0;max-width:1100px;display:grid;grid-template-columns:1.17fr 1fr;align-items:stretch}
+.gate,.feature{padding:clamp(28px,4.2vw,68px);margin:0;max-width:none}
+.gate{display:flex;flex-direction:column;justify-content:center}
+.feature{display:flex;flex-direction:column;justify-content:center}
+.feature img{width:100%;max-height:270px;object-fit:contain;transition:transform .35s}
+.feature:hover img{transform:translateY(-5px)}
+.feature h2{font:var(--headline);letter-spacing:-.045em;margin:15px 0 8px;text-wrap:balance}
+.feature p{font-size:17px;max-width:38ch;margin:0}
+.gate h1{font:var(--form);margin:12px 0}
+.gate form{gap:16px;margin-top:18px}
+.gate input,.gate select,.gate form button{width:100%;padding:14px 16px}
+.gate .quiet{align-self:center;font-weight:600;margin:12px 0 0}
+button,.banner{background:var(--action);color:var(--on)}
+button:hover{background:var(--hover);color:var(--on)}
+button{transition:filter .18s,transform .18s}
+button:active{transform:translateY(2px)}
+article,.gate{background:var(--card);border-color:var(--line)}
+aside{background:var(--card);color:var(--ink);border-color:var(--line)}
+.quiet,small{color:var(--accent)}
+.quiet:hover{background:transparent;color:var(--ink);text-decoration:underline}
+.banner small{color:inherit}
+input,textarea,select{background:var(--field);color:var(--ink);border-color:var(--line)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+input[type=file]{max-width:100%}
+article{min-width:0}
+.banner{position:relative;padding:36px;border-radius:var(--round);overflow:hidden}
+.banner:after{content:'';position:absolute;right:1%;top:5%;height:90%;width:29%;background:url(./scene.svg) center/contain no-repeat;pointer-events:none}
+.banner>*{max-width:69%}
+h1{font:var(--headline)}
+h2{font:var(--brand)}
+button,article,input,select,textarea{border-radius:var(--round)}
+@media(max-width:760px){
+ body{padding:0 4% 32px}
+ header{gap:6px;padding:15px 0}
+ header strong{font-size:21px}
+ header>span{font-size:12px}
+ .access{display:flex;flex-direction:column;margin-top:16px}
+ .feature{padding:20px;position:relative;min-height:152px}
+ .feature img{position:absolute;right:0;width:39%;max-height:145px;top:50%;transform:translateY(-50%);pointer-events:none}
+ .feature:hover img{transform:translateY(-50%)}
+ .feature h2{font-size:29px;margin:0 0 6px;max-width:62%}
+ .feature p{font-size:13px;max-width:63%}
+ .gate{padding:25px}
+ .gate h1{font-size:32px}
+ .banner{padding:22px}
+ .banner:after{display:none}
+ .banner>*{max-width:100%}
+ .banner h1{font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{--bg:#15142b;--ink:#f4efff;--muted:#beb4dc;--line:#504876;--action:#c9afff;--on:#22193f;--accent:#e4bfff;--hover:#ffe0a6;--field:#19182f;--card:#262342;--brand:650 26px system-ui;--headline:500 clamp(39px,4vw,61px)/1.08 Georgia;--form:normal 40px Georgia;--round:18px;background:radial-gradient(ellipse at 30% 40%,#392a6a,transparent 60%),#15142b;min-height:100vh}
+.feature{text-align:center;align-items:center}
+.feature p{color:#d3caed}
+.feature h2{color:#ffdf98}
+.gate{align-self:center;box-shadow:0 24px 70px #08051980;border-radius:32px}
+.gate form button,button{border-radius:40px}
+.banner{background:#382967;color:white}
+.gridbox article:nth-child(2){background:#292b4d}
+@media(max-width:760px){.feature{text-align:left;align-items:start;padding-left:5px}.gate{width:100%}}
+/* Compact artwork */
+@media(max-width:760px){.feature img{transition:none;margin-top:0;max-height:114px}.feature h2{line-height:1.06}}
+.banner.row:after{display:none}
+.banner.row svg{border-radius:8px;flex-shrink:0}

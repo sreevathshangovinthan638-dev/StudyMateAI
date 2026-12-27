@@ -6,6 +6,7 @@ import { createRoot } from "react-dom/client";
 import axios from "axios";
 import { QRCodeSVG } from "qrcode.react";
 import "./theme.css";
+import scene from "./scene.svg";
 const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || "/api" });
 const auth = () => ({ Authorization: "Bearer " + sessionStorage.token });
 function Form({ submit, children, label }) {
@@ -101,14 +102,9 @@ function App() {
   }
   return (
     <>
-      {import.meta.env.VITE_API_URL && (
-        <aside>
-          Public demonstration · Use fictional data only. Never enter personal
-          information.
-        </aside>
-      )}
       <header>
         <strong>{title}</strong>
+        <span>Public demo · Use fictional details only</span>
         {x && <button onClick={logout}>{x.user} · Sign out</button>}
       </header>
       {notice && (
@@ -118,9 +114,11 @@ function App() {
       )}
       {error && <aside role="alert">{error}</aside>}
       {!logged ? (
-        <main className="gate">
-          <small>01 / ACCOUNT</small>
-          <h1>{signup ? "Join " + title : "Welcome back"}</h1>
+        <main className="access">
+          <div className="feature"><img alt="" src={scene}/><h2>Your study room.</h2><p>Turn notes into quizzes, practise questions and plan your week.</p></div>
+          <div className="gate">
+          <small>Learner access</small>
+          <h1>{signup ? "Join " + title : "Continue studying"}</h1>
           <Form
             label={signup ? "Create account" : "Sign in"}
             submit={async (data) => {
@@ -150,6 +148,7 @@ function App() {
           <button className="quiet" onClick={() => mode(!signup)}>
             {signup ? "Back to sign in" : "Create account"}
           </button>
+          </div>
         </main>
       ) : (
         x && <Panel {...{ x, send, msg }} />
